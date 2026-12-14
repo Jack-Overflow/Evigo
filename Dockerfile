@@ -20,7 +20,7 @@ RUN sh scripts/third-party-licenses.sh > THIRD_PARTY_LICENSES
 COPY config.example.yaml VERSION ./
 RUN version="${VERSION:-$(cat VERSION)}" && CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w -X main.version=$version" -o /evigo ./cmd/evigo
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache iputils ca-certificates && \
     addgroup -g 10001 evigo && adduser -D -H -u 10001 -G evigo evigo && \
     mkdir -p /var/lib/evigo /etc/evigo && chown evigo:evigo /var/lib/evigo
